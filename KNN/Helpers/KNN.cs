@@ -18,11 +18,16 @@ namespace KNN.Helpers
             {
                 var cars = context.Cars.ToList();
 
-                foreach (var car in cars)
+                //Databasayi testavorvox tvyalnery skzbnakan tesqia berum
+                var testingCars = from car in cars 
+                                  where car.Id == 9 || car.Id == 10
+                                  select car;
+
+                foreach (var car in testingCars)
                 {
-                    if (car.Id == 9 || car.Id == 10)
-                        car.TypeOfClass = "Unknown";
+                   car.TypeOfClass = "Unknown";
                 }
+
                 context.SaveChanges();
                 return cars;
             }
