@@ -5,7 +5,7 @@ public class Program
 {
     static void Main()
     {
-        KNN.Helpers.KNN.Implementation(3);
+        KNN.Helpers.KNN.Implementation(4);
 
         
     }

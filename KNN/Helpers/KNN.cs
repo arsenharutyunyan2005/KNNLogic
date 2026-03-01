@@ -42,45 +42,48 @@ namespace KNN.Helpers
             {
                 CarModel tempCar = new CarModel();
                 tempCar.Id = car.Id;
-                if (0 < car.EngineVolume && car.EngineVolume < 1)
-                    tempCar.EngineVolume = 1;
-                else if (1 <= car.EngineVolume && car.EngineVolume < 2)
-                    tempCar.EngineVolume = 2;
-                else if (2 <= car.EngineVolume && car.EngineVolume < 3)
-                    tempCar.EngineVolume = 3;
-                else if (3 <= car.EngineVolume && car.EngineVolume < 4)
-                    tempCar.EngineVolume = 4;
-                else if (4 <= car.EngineVolume && car.EngineVolume < 5)
-                    tempCar.EngineVolume = 5;
-                else
-                    tempCar.EngineVolume = 6;
+                //if (0 < car.EngineVolume && car.EngineVolume < 1)
+                //    tempCar.EngineVolume = 1;
+                //else if (1 <= car.EngineVolume && car.EngineVolume < 2)
+                //    tempCar.EngineVolume = 2;
+                //else if (2 <= car.EngineVolume && car.EngineVolume < 3)
+                //    tempCar.EngineVolume = 3;
+                //else if (3 <= car.EngineVolume && car.EngineVolume < 4)
+                //    tempCar.EngineVolume = 4;
+                //else if (4 <= car.EngineVolume && car.EngineVolume < 5)
+                //    tempCar.EngineVolume = 5;
+                //else
+                //    tempCar.EngineVolume = 6;
 
 
-                if (0 < car.HorsePower && car.HorsePower < 100)
-                    tempCar.HorsePower = 2;
-                else if (100 <= car.HorsePower && car.HorsePower < 200)
-                    tempCar.HorsePower = 3;
-                else if (200 <= car.HorsePower && car.HorsePower < 300)
-                    tempCar.HorsePower = 4;
-                else if (300 <= car.HorsePower && car.HorsePower < 400)
-                    tempCar.HorsePower = 5;
-                else
-                    tempCar.HorsePower = 6;
+                //if (0 < car.HorsePower && car.HorsePower < 100)
+                //    tempCar.HorsePower = 2;
+                //else if (100 <= car.HorsePower && car.HorsePower < 200)
+                //    tempCar.HorsePower = 3;
+                //else if (200 <= car.HorsePower && car.HorsePower < 300)
+                //    tempCar.HorsePower = 4;
+                //else if (300 <= car.HorsePower && car.HorsePower < 400)
+                //    tempCar.HorsePower = 5;
+                //else
+                //    tempCar.HorsePower = 6;
 
 
-                if (0 < car.FuelConsumption && car.FuelConsumption < 5)
-                    tempCar.FuelConsumption = 1;
-                else if (5 <= car.FuelConsumption && car.FuelConsumption < 10)
-                    tempCar.FuelConsumption = 2;
-                else if (10 <= car.FuelConsumption && car.FuelConsumption < 15)
-                    tempCar.FuelConsumption = 3;
-                else if (15 <= car.FuelConsumption && car.FuelConsumption < 20)
-                    tempCar.FuelConsumption = 4;
-                else if (20 <= car.FuelConsumption && car.FuelConsumption < 25)
-                    tempCar.FuelConsumption = 5;
-                else
-                    tempCar.FuelConsumption = 6;
+                //if (0 < car.FuelConsumption && car.FuelConsumption < 5)
+                //    tempCar.FuelConsumption = 1;
+                //else if (5 <= car.FuelConsumption && car.FuelConsumption < 10)
+                //    tempCar.FuelConsumption = 2;
+                //else if (10 <= car.FuelConsumption && car.FuelConsumption < 15)
+                //    tempCar.FuelConsumption = 3;
+                //else if (15 <= car.FuelConsumption && car.FuelConsumption < 20)
+                //    tempCar.FuelConsumption = 4;
+                //else if (20 <= car.FuelConsumption && car.FuelConsumption < 25)
+                //    tempCar.FuelConsumption = 5;
+                //else
+                //    tempCar.FuelConsumption = 6;
 
+                tempCar.FuelConsumption = (double)car.FuelConsumption;
+                tempCar.HorsePower = (double)car.HorsePower;
+                tempCar.EngineVolume = (double)car.EngineVolume;
                 switch (car.Maintenance)
                 {
                     case "Cheap":
@@ -204,7 +207,7 @@ public static class KNNPredictorLogic
 
         return allDistances;
     }
-
+    
     internal static List<List<TrainingInfo>> SelectNeighbors(int k, List<List<TrainingInfo>> allDistances)
     {
         List<List<TrainingInfo>> topKNeighbors = new List<List<TrainingInfo>>();
@@ -238,6 +241,11 @@ public static class KNNPredictorLogic
         }
 
         return resultModels;
+    }
+
+    internal static void ClassificationAccuracy()
+    {
+
     }
 
 
